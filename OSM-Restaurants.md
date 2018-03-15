@@ -8,7 +8,7 @@ The
 
 # Adding the name of the restaurant
 ## Modify the DB
-Modify the table "resource" by adding the column "label" (varchar(45)). Modify the "1_Create_db.sql" that you find in the GWAP-enabler page, by adding to the `CREATE TABLE resource` statement the row ` `label` varchar(45) DEFAULT NULL,`
+Modify the table "resource" by adding the column "label" as a varchar(45). Modify the "1_Create_db.sql" that you find in the GWAP-enabler page, by adding to the `CREATE TABLE resource` statement the row ` `label` varchar(45) DEFAULT NULL,`
 
 ## Modify the code of the app
 
