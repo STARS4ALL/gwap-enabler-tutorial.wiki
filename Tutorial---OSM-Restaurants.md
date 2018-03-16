@@ -4,16 +4,19 @@ After having explained how to set up the new game and how to generate the requir
 
 <!-- The output of this game is JSON-LD file in which are all the classification completed in the game are listed.  -->
 
+
 # Download and settings
 * Download the App code from the [GWAP-enabler GitHub page](https://github.com/STARS4ALL/gwap-enabler)
 * Copy the `"gwap-enabler/App"` folder under the root of a web server to reach it in a browser from `http:/localhost/gwap-enabler/app`
-*  Modify the connection params in the file `gwap-enabler/App/secret/globals.php` with your DB settings and credentials.
+* Create a MySQL database to store the data
+* Modify the connection params in the file `gwap-enabler/App/secret/globals.php` with your DB settings and credentials.
+
 
 # Dataset
 In this tutorial we use a dataset extracted from OpenStreetMap containing all the POIs with a key-value tag `amenity:restaurat` in the Milano area (Italy). The required DB tables can be generated as follows: 
 
-1. Tables `resource`, `topic` and `resource_has_topic`: execute the R script in the way that you prefer:
-* <u>If you have R installed on your machine</u> you can download and run this script
+1. Tables `resource`, `topic` and `resource_has_topic`: execute the R script to generate the INSERT queries, adopting one of the following solutions:
+* <u>If you have R installed on your machine</u> you can download and run this script...
 * <u>If you don't have R installed</u> you can download this .ipynb and run it on a cloud server such as .... 
 
 The script is fully customizable to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Follow the .ipynb to get insigths about how to tune this parameters. 
@@ -25,7 +28,7 @@ The script is fully customizable to generate new datasets for your specific need
 
 # Adding the name of the restaurant
 ## Changes to the DB
-The items to be classified (in this case the restaurants) are mapped in the DB in the table "resource" and so you need to add to this table the column "label" as a varchar(45) to store the name of the restaurant. To do so, modify the "1_Create_db.sql" that you find in the 'Db' folder of the GWAP-enabler page, by adding to the `CREATE TABLE resource` statement the row in bold below:
+Since the items to be classified (in this case the restaurants) are mapped in the DB in the table "resource", you need to add to this table the column "label" as a _varchar(45)_ to store the name of the restaurants. Modify the "1_Create_db.sql" that you find in the 'Db' folder of the GWAP-enabler page, by adding to the `CREATE TABLE resource` statement the row in bold below:
 
 > CREATE TABLE resource ( <br />
 > ... <br />
