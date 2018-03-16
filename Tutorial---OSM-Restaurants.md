@@ -1,8 +1,6 @@
 In this tutorial we explain how to modify the existing [GWAP-enabler](https://github.com/STARS4ALL/gwap-enabler) to build a new GWAP that aims to classify OpenStreetMap restaurants on the basis of their type of cuisine. 
 
-After having explained how to set up the new game and how to generate the required datasets, we detailed the changes we want to apply to the game-enabler in order to implement the following modifications. 
-<!-- The changes we want to apply to this game tutorial are the following. -->
-In the GWAP-enalbler when we ask a user to classify a resource we show him only the image of this item (cf. the implementation of the [Night Knights game](https://www.nightknights.eu/#/home)). In this tutorial we want to explain how to show to users further information, such as the **name** of the restaurant and an **interactive [Leaflet](http://leafletjs.com/) map** with the position of the restaurant marked on it.
+After having explained how to set up the new game and how to generate the required datasets, we detailed the changes we want to apply to the game-enabler in order to implement the modifications required for this use case. In the GWAP-enalbler when we ask a user to classify a resource we show him only the image of this item (cf. the implementation of the [Night Knights game](https://www.nightknights.eu/#/home)). In this tutorial we want to explain how to show to users further information, such as the **name** of the restaurant and an **interactive [Leaflet](http://leafletjs.com/) map** with the position of the restaurant marked on it.
 
 <!-- The output of this game is JSON-LD file in which are all the classification completed in the game are listed.  -->
 
@@ -18,7 +16,7 @@ In this tutorial we use a dataset extracted from OpenStreetMap containing all th
 * <u>If you have R installed on your machine</u> you can download and run this script
 * <u>If you don't have R installed</u> you can download this .ipynb and run it on a cloud server such as .... 
 
-The script is fully customizable to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Following the .ipynb to get insigths about how to tune this parameters. 
+The script is fully customizable to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Follow the .ipynb to get insigths about how to tune this parameters. 
  
 2. Table `configuration`
 
@@ -47,6 +45,13 @@ The item to be classified (in this case a restaurant) is mapped in the DB in the
 >  	     ...  ) <br />					`
 >      	     ORDER BY rand()";   
 
+Just below this query, you can find the code that assigns the data fetched from the database to the PHP variables. You need to add the assignement of the "label" information to the corresponding PHP variable.
 
+> while($row = $result->fetch_assoc()) { <br /> 
+> 	... <br /> 
+> 	$level["url"] = $row['url'];	 <br /> 		
+> 	**$level["label"] = $row['label']; <br /> **
+> 	$level["games"] = games($mysqli, $row['idResource'], $idUser, $upperThreshold, $idRound, $level["level"], $row['gt']); <br /> 
+>         array_push($levels, $level);  
  
 # Adding the map with the coordinates
