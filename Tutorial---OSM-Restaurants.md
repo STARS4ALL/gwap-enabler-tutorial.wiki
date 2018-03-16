@@ -28,7 +28,7 @@ The script can be easily customized to generate new datasets for your specific n
 
 # Adding the name of the restaurant
 ## Changes to the DB
-Since the items to be classified (in this case the restaurants) are mapped in the DB in the table "resource", you need to add to this table the column "label" as a _varchar(45)_ to store the name of the restaurants. Modify the "1_Create_db.sql" that you find in the 'Db' folder of the GWAP-enabler page, by adding to the `CREATE TABLE resource` statement the row in bold below:
+Since the items to be classified (in this case the restaurants) are mapped in the DB in the table "resource", you need to add to this table the column "label" to store the name of the restaurants. Modify the "1_Create_db.sql" that you find in the 'Db' folder of the GWAP-enabler page, by adding to the `CREATE TABLE resource` statement the row in bold below:
 
 > CREATE TABLE resource ( <br />
 > ... <br />
