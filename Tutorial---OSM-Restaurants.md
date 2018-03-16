@@ -19,7 +19,7 @@ In this tutorial we use a dataset extracted from OpenStreetMap containing all th
 * _If you have R running on your machine_ you can download and run this script...
 * _If you don't have R installed_ you can download this .ipynb and run it on a cloud server such as .... 
 
-The script is fully customizable to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Follow the .ipynb to get insigths about how to tune this parameters. 
+The script can be easily customized to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Follow the .ipynb to get insigths about how to tune this parameters. 
  
 2. Table `configuration`
 
