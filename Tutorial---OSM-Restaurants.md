@@ -53,5 +53,18 @@ Just below this query, you can find the code that assigns the data fetched from 
 > 	**$level["label"] = $row['label'];** <br /> 
 > 	$level["games"] = games($mysqli, $row['idResource'], $idUser, $upperThreshold, $idRound, $level["level"], $row['gt']); <br /> 
 >         array_push($levels, $level);  
- 
+
+2. Once the information has been retrieved from the DB, you need to visualize it in the web page. To do so open the  `\gwap-enabler\App\views\game.html` and add a `<div> tag` containing the parametric name of the restaurant:
+
+> <div>Restaurant name: {{ currentPage.label }}</div>
+
+You are free to put the <div> in the position of the page you like most. In this example we decided to put the resturant name just above its image. 
+
+> **<div>Restaurant name: {{ currentPage.label }}</div>** <br />
+> <div id="game-picture"> <br />
+> 	 <div class="thumbnail"> <br />
+> 		 .... <br />
+> 	</div>	<br />
+> </div>	
+
 # Adding the map with the coordinates
