@@ -31,8 +31,8 @@ The script can be easily customized to generate new datasets for your specific n
 > INSERT INTO 'configuration' ('upperThreshold','positiveK','nOfLevels','maxScore') VALUES (0.875, 0.25, 20, 3250);
 
 Here is a bief explanation of the meaning of the parameters:
-* _upperThreshold_: when the classification score of a resource overcomes this threshold, the resource is considered classfied. The higher the threshold, the higher is the number of contributions and the time required to classify the resource. 
-* _positiveK_: how much the classification score of a resource should be incremented after each "correct" answer. The lower the increment, the higher is number of contributions required to reach the threshold. An higher number of contribution can guarantee more reliable classifications.  
+* _upperThreshold_: when the classification score of a resource overcomes this threshold, the resource is considered classified. The higher the threshold, the higher is the number of contributions and the time required to classify the resource. 
+* _positiveK_: how much the classification score of a resource should be incremented after each "correct" answer. The lower the increment, the higher is number of contributions required to reach the threshold. Higher numbers of contributions can guarantee more reliable classifications.  
 * _nOfLevels_: maximum number of resources that can be classified in a round
 * _maxScore_: maximum score that can be gained in a single round
 
