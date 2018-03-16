@@ -5,12 +5,16 @@ After having explained how to set up the new game and how to generate the requir
 <!-- The output of this game is JSON-LD file in which are all the classification completed in the game are listed.  -->
 
 
+***
+
 # Download and settings
 * Download the App code from the [GWAP-enabler GitHub page](https://github.com/STARS4ALL/gwap-enabler)
 * Copy the `"gwap-enabler/App"` folder under the root of a web server to reach it in a browser from `http:/localhost/gwap-enabler/app`
 * Create a MySQL database to store the data
 * Modify the connection params in the file `gwap-enabler/App/secret/globals.php` with your DB settings and credentials.
 
+
+***
 
 # Dataset
 In this tutorial we use a dataset extracted from OpenStreetMap containing all the POIs with a key-value tag `amenity:restaurat` in the Milano area (Italy). The required DB tables can be generated as follows: 
@@ -21,10 +25,20 @@ In this tutorial we use a dataset extracted from OpenStreetMap containing all th
 
 The script can be easily customized to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Follow the .ipynb to get insigths about how to tune this parameters. 
  
-2. Table `configuration`
+2. Table `configuration`: run the following query
+> INSERT INTO 'configuration' ('upperThreshold','positiveK','nOfLevels','maxScore') VALUES (0.875, 0.25, 6, 3250);
+
+and substitute these values with the most suitable ones for your specific use case. Here is a bief explanation of the meaning of the parameters:
+* _upperThreshold_:
+* _positiveK_:
+* _nOfLevels_: maximum number of resources that can be classified in a round
+* maxScore: maximum score that can be gained in a single round
+
 
 3. Table `badges`: you can either execute the basic SQL script you find on the gwap-enabler page or customize them modifying the name, thumbnail or .... [COME TRATTIAMO LA LOGICA DEI BADGES CHE STA NEL CODICE?]
 
+
+***
 
 # Adding the name of the restaurant
 ## Changes to the DB
@@ -50,12 +64,12 @@ The items to be classified (in this case _the restaurants_) are mapped in the DB
 
 Just below this query, you can find the code that assigns the data fetched from the database to the PHP variables. You need to add the assignement of the "label" information to the corresponding PHP variable, by adding the text highlighted in bold.
 
-> while($row = $result->fetch_assoc()) { <br /> 
-> 	... <br /> 
-> 	$level["url"] = $row['url'];	 <br /> 		
-> 	**$level["label"] = $row['label'];** <br /> 
-> 	$level["games"] = games($mysqli, $row['idResource'], $idUser, $upperThreshold, $idRound, $level["level"], $row['gt']); <br /> 
->         array_push($levels, $level);  
+> `while($row = $result->fetch_assoc())` { <br /> 
+> 	`...` <br /> 
+> 	`$level["url"] = $row['url'];`	 <br /> 		
+> 	**`$level["label"] = $row['label'];`** <br /> 
+> 	`$level["games"] = games($mysqli, $row['idResource'], $idUser, $upperThreshold, $idRound, $level["level"], $row['gt']);` <br /> 
+>         `array_push($levels, $level);`  
 
 2. Once the information has been retrieved from the DB, you need to visualize it in the web page. To do so open the  `\gwap-enabler\App\views\game.html` and add a `<div> tag` containing the parametric name of the restaurant:
 
