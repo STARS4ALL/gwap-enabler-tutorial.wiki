@@ -1,6 +1,8 @@
 In this tutorial we explain how to modify the existing [GWAP-enabler](https://github.com/STARS4ALL/gwap-enabler) to build a new GWAP that aims to classify OpenStreetMap restaurants on the basis of their type of cuisine. 
 
-After having explained how to set up the new game and how to generate the required datasets, we detailed the changes we want to apply to the game-enabler in order to implement the modifications required for this use case. Since in the GWAP-enalbler when we ask a user to classify a resource we show him/her only the image of this item (cf. the implementation of the [Night Knights game](https://www.nightknights.eu/#/home)), in this tutorial we want to explain how to show to users further information, such as the **name of the restaurant** and an **interactive [Leaflet](http://leafletjs.com/) map** with the position of the restaurant marked on it.
+After having explained how to set up the new game and how to generate the required datasets, we detailed the changes we want to apply to the game-enabler in order to implement the modifications required for this use case. Since in the GWAP-enalbler when we ask a user to classify a resource we show him/her only the image of this item (cf. the implementation of the [Night Knights game](https://www.nightknights.eu/#/home)), in this tutorial we want to explain how to show further information, such as the **name of the restaurant** and an **interactive [Leaflet](http://leafletjs.com/) map** with the position of the restaurant marked on it. 
+
+<!-- aggiungere come altra modifica il tempo di gioco di ogni round?? -->
 
 <!-- The output of this game is JSON-LD file in which are all the classification completed in the game are listed.  -->
 
@@ -25,14 +27,14 @@ In this tutorial we use a dataset extracted from OpenStreetMap containing all th
 
 The script can be easily customized to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Follow the .ipynb to get insigths about how to tune this parameters. 
  
-2. Table `configuration`: run the following query
-> INSERT INTO 'configuration' ('upperThreshold','positiveK','nOfLevels','maxScore') VALUES (0.875, 0.25, 6, 3250);
+2. Table `configuration`: run the following query after having modified the values accordingly to your specific use case: 
+> INSERT INTO 'configuration' ('upperThreshold','positiveK','nOfLevels','maxScore') VALUES (0.875, 0.25, 20, 3250);
 
-and substitute these values with the most suitable ones for your specific use case. Here is a bief explanation of the meaning of the parameters:
-* _upperThreshold_:
-* _positiveK_:
+Here is a bief explanation of the meaning of the parameters:
+* _upperThreshold_: when the classification score of a resource overcomes this threshold, the resource is considered classfied. The higher the threshold, the higher is the number of contributions and the time required to classify the resource. 
+* _positiveK_: how much the classification score of a resource should be incremented after each "correct" answer. The lower the increment, the higher is number of contributions required to reach the threshold. An higher number of contribution can guarantee more reliable classifications.  
 * _nOfLevels_: maximum number of resources that can be classified in a round
-* maxScore: maximum score that can be gained in a single round
+* _maxScore_: maximum score that can be gained in a single round
 
 
 3. Table `badges`: you can either execute the basic SQL script you find on the gwap-enabler page or customize them modifying the name, thumbnail or .... [COME TRATTIAMO LA LOGICA DEI BADGES CHE STA NEL CODICE?]
