@@ -19,7 +19,7 @@ The script is fully customizable to generate new datasets for your specific need
 
 # Adding the name of the restaurant
 ## Changes to the DB
-1. Modify the table "resource" by adding the column "label" as a varchar(45). Modify the "1_Create_db.sql" that you find in the 'Db' folder of the GWAP-enabler page, by adding to the `CREATE TABLE resource` statement the row in bold below:
+The item to be classified (in this case a restaurant) is mapped in the DB in the table "resource" and so we need to add to this table the column "label" as a varchar(45) to store the name of the restaurant. To do so, modify the "1_Create_db.sql" that you find in the 'Db' folder of the GWAP-enabler page, by adding to the `CREATE TABLE resource` statement the row in bold below:
 
 > CREATE TABLE resource ( <br />
 > ... <br />
@@ -28,6 +28,6 @@ The script is fully customizable to generate new datasets for your specific need
 > ...
 
 ## Changes to the code of the app
-
+1. Open the file `\gwap-enabler\App\api\functions.php`, which contains the main logic of the application, with the queries to access to the database. Modify the query that 
  
 # Adding the map with the coordinates
