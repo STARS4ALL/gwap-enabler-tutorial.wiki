@@ -45,12 +45,12 @@ The item to be classified (in this case a restaurant) is mapped in the DB in the
 >  	     ...  ) <br />					`
 >      	     ORDER BY rand()";   
 
-Just below this query, you can find the code that assigns the data fetched from the database to the PHP variables. You need to add the assignement of the "label" information to the corresponding PHP variable.
+Just below this query, you can find the code that assigns the data fetched from the database to the PHP variables. You need to add the assignement of the "label" information to the corresponding PHP variable, by adding the text highlighted in bold.
 
 > while($row = $result->fetch_assoc()) { <br /> 
 > 	... <br /> 
 > 	$level["url"] = $row['url'];	 <br /> 		
-> 	**$level["label"] = $row['label']; <br /> **
+> 	**$level["label"] = $row['label'];** <br /> 
 > 	$level["games"] = games($mysqli, $row['idResource'], $idUser, $upperThreshold, $idRound, $level["level"], $row['gt']); <br /> 
 >         array_push($levels, $level);  
  
