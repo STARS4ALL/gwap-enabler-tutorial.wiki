@@ -11,13 +11,11 @@ The changes we want to apply to this game tutorial are the following. In the GWA
 
 # Dataset
 In this tutorial we use a dataset extracted from OpenStreetMap containing all the POIs with a key-value tag `amenity:restaurat` in the Milano area (Italy). You can generate your dataset by executing the following R script, that you can access in two different ways: 
-* If you have R installed on your machine you can download and run this script
-* If you don't have R installed you can download this .ipynb and run it on a cloud server such as ....
+* <u>If you have R installed on your machine</u> you can download and run this script
+* <u>If you don't have R installed</u> you can download this .ipynb and run it on a cloud server such as ....
  
-The script is fully customizable to generate new datasets: starting from this script you can download different POIS or you can focus your attention on different geographical areas by setting different bounding box.
+The script is fully customizable to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes.
  
-
-
 
 # Adding the name of the restaurant
 ## Changes to the DB
