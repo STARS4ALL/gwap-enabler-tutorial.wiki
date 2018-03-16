@@ -19,7 +19,7 @@ The script is fully customizable to generate new datasets for your specific need
 
 # Adding the name of the restaurant
 ## Changes to the DB
-The item to be classified (in this case a restaurant) is mapped in the DB in the table "resource" and so we need to add to this table the column "label" as a varchar(45) to store the name of the restaurant. To do so, modify the "1_Create_db.sql" that you find in the 'Db' folder of the GWAP-enabler page, by adding to the `CREATE TABLE resource` statement the row in bold below:
+The item to be classified (in this case a restaurant) is mapped in the DB in the table "resource" and so you need to add to this table the column "label" as a varchar(45) to store the name of the restaurant. To do so, modify the "1_Create_db.sql" that you find in the 'Db' folder of the GWAP-enabler page, by adding to the `CREATE TABLE resource` statement the row in bold below:
 
 > CREATE TABLE resource ( <br />
 > ... <br />
@@ -28,6 +28,17 @@ The item to be classified (in this case a restaurant) is mapped in the DB in the
 > ...
 
 ## Changes to the code of the app
-1. Open the file `\gwap-enabler\App\api\functions.php`, which contains the main logic of the application, with the queries to access to the database. Modify the query that 
+1. Open the file `\gwap-enabler\App\api\functions.php`, which contains the main logic of the application, with the queries to access the database. In the `function levels($mysqli, $idUser, $idRound)`, modify the query that collects the restaurant to be play in each game, by adding the field `label` in the SELECT clause: 
+
+> $query = "(SELECT idResource, url, 0 as gt, **label** <br />
+>  	     FROM resource <br /> 
+>            ... ) <br />
+>            UNION <br />
+>   	    (SELECT idResource, url, 1 as gt, **label** <br />
+>  	     FROM resource <br /> 
+>  	     ...  ) <br />					`
+>      	     ORDER BY rand()";   
+
+
  
 # Adding the map with the coordinates
