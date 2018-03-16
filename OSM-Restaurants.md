@@ -10,10 +10,13 @@ The changes we want to apply to this game tutorial are the following. In the GWA
  
 # Adding the name of the restaurant
 ## Modify the DB
-1. Modify the table "resource" by adding the column "label" as a varchar(45). Modify the "1_Create_db.sql" that you find in the GWAP-enabler page, by adding to the `CREATE TABLE resource` statement the row 
+1. Modify the table "resource" by adding the column "label" as a varchar(45). Modify the "1_Create_db.sql" that you find in the 'Db' folder of the GWAP-enabler page, by adding to the `CREATE TABLE resource` statement the row in bold below:
 
+> CREATE TABLE resource ( <br />
+> ... <br />
 > 'orderBy' double DEFAULT NULL, <br />
-> 'label' varchar(45) DEFAULT NULL,
+> **'label' varchar(45) DEFAULT NULL,** <br />
+> ...
 
 ## Modify the code of the app
 
