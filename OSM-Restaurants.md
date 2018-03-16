@@ -1,6 +1,6 @@
 In this tutorial we explain how to modify the existing [GWAP-enabler](https://github.com/STARS4ALL/gwap-enabler) to build a new GWAP that aims to classify OpenStreetMap restaurants on the basis of their type of cuisine. 
 
-In the GWAP-enalbler when we ask a user to classify a resource we show him only the image of this item (cf. the implementation of the [Night Knights game](https://www.nightknights.eu/#/home)). In this GWAP we want to show how to show additional information such as adding the name of the resource (of the restaurant) and substituting a static image with an interactive leaflet map with the position of the restaurant marked on it. 
+The changes we want to apply to this game tutorial are the following. In the GWAP-enalbler when we ask a user to classify a resource we show him only the image of this item (cf. the implementation of the [Night Knights game](https://www.nightknights.eu/#/home)). In this tutorial we want to show how to show to the user further information, such as the name of the restaurant and an interactive leaflet map with the position of the restaurant marked on it.
 
 
 # Download and settings
