@@ -14,13 +14,13 @@ In this tutorial we use a dataset extracted from OpenStreetMap containing all th
 
 1. Tables `resource`, `topic` and `resource_has_topic`: execute the R script in the way that you prefer:
 * <u>If you have R installed on your machine</u> you can download and run this script
-* <u>If you don't have R installed</u> you can download this .ipynb and run it on a cloud server such as ....
- 
+* <u>If you don't have R installed</u> you can download this .ipynb and run it on a cloud server such as .... 
+
 The script is fully customizable to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Following the .ipynb to get insigths about how to tune this parameters. 
  
 2. Table `configuration`
 
-3. Table `badges`: you can execute the basic script you find on the gwap-enabler page you can customize the name, thumbnail or .... [COME TRATTIAMO LA LOGICA DEI BADGES CHE STA NEL CODICE?]
+3. Table `badges`: you can either execute the basic SQL script you find on the gwap-enabler page or customize them modifying the name, thumbnail or .... [COME TRATTIAMO LA LOGICA DEI BADGES CHE STA NEL CODICE?]
 
 
 # Adding the name of the restaurant
