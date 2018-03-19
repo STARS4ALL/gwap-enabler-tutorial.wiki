@@ -19,7 +19,7 @@ After having explained how to set up the new game and how to generate the requir
 ***
 
 # Dataset
-The dataset we use is extracted from OpenStreetMap containing all the POIs with a key-value tag `amenity:restaurat` in the Milano area (Italy). The required DB tables can be generated as follows: 
+The dataset used is extracted from OpenStreetMap containing all the POIs with a key-value tag `amenity:restaurat` in the Milano area (Italy). The required DB tables can be generated as follows: 
 
 1. Tables `resource`, `topic` and `resource_has_topic`: execute the R script to generate the INSERT queries, adopting one of the following solutions:
 * _If you have R running on your machine_ you can download and run [this script](https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/dataset-creation/script-query-generation.R)
