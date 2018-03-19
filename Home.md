@@ -2,7 +2,7 @@ In this tutorial we explain how to modify the existing [GWAP-enabler](https://gi
 After having collected all the Milano restaurants with a valid name, we take as a Ground Truth all the restaurants with the type of cuisine already specified. All the remaining restaurants are the target of our classification process. 
 
 In the following pages we explain:
-* the technological prerequisites and the steps to download and set up a new game
-* the process of data collection and processing to generate the final dataset
-* some changes we want to make to the enabler in order to add further information and functionalities to the game. 
+1. the technological prerequisites and the steps to download and set up a new game
+2. the process of data collection and processing to generate the final dataset
+3. some changes we want to make to the enabler in order to add further information and functionalities to the game. 
 
