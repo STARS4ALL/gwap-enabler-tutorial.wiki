@@ -1,5 +1,5 @@
 In this tutorial we explain how to modify the existing [GWAP-enabler](https://github.com/STARS4ALL/gwap-enabler) to build a new GWAP that aims to classify OpenStreetMap restaurants on the basis of their type of cuisine. 
-After having collected all the restaurants with a valid name in the Milano area, we take as a Ground Truth all the restaurants with the type of cuisine already specified. All the remaining restaurants are the target of our classification process. 
+After having collected all the restaurants with a valid name in the Milano area, we take all the restaurants with the type of cuisine specified as Ground Truth. All the remaining restaurants are the target of our classification process. 
 
 In the following pages we explain:
 1. the technological prerequisites and the steps to download and set up a new game
