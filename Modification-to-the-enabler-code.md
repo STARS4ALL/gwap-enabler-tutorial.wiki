@@ -1,1 +1,2 @@
-f
+In this page we detailed the changes we want to apply to the GWAP-enabler in order to implement the modifications required for this use case. Since in the GWAP-enabler when we ask a user to classify a resource we show him/her only the image of the given item (cf. the implementation of the [Night Knights game](https://www.nightknights.eu/#/home)), in this tutorial we want to explain how to show further information, such as the **name of the restaurant** and an **interactive [Leaflet](http://leafletjs.com/) map** with the position of the restaurant marked on it. 
+
