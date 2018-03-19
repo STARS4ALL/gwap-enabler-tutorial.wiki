@@ -22,8 +22,10 @@ After having explained how to set up the new game and how to generate the requir
 The dataset used is extracted from OpenStreetMap and contains all the POIs with a key-value tag `amenity:restaurat` in the Milano area (Italy). The required DB tables can be generated as follows: 
 
 1. Tables `resource`, `topic` and `resource_has_topic`: execute the R script to generate the INSERT queries, adopting one of the following solutions:
-* _If you have R running on your machine_ you can download and run [this script](https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/dataset-creation/script-query-generation.R)
-* _If you don't have R installed_ you can download [this jupiter guide](https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/dataset-creation/OSM-restaurant-dataset-creation.ipynb) and run it on a cloud R execution environment such as [Microsoft Azure Notebook](https://notebooks.azure.com/).
+* _If you have R running on your machine_: download and run [this R script](https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/dataset-creation/script-query-generation.R)
+* _If you don't have R installed on your machine_:  
+    * create your dataset by downloading [the Jupiter guide](https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/dataset-creation/OSM-restaurant-dataset-creation.ipynb) and by running it on a cloud Jupiter server with an R execution environment installed (an example is [Microsoft Azure Notebook](https://notebooks.azure.com/).
+    * download directly the .sql file containing the dataset explained in this example and execute them on your DB (files `"resource-insert.sql"`, `"topic-insert.sql"`, `"resource_has_topic_gt-insert.sql"`, `"resource_has_topic-2-insert.sql"`).
 
 The script can be easily customized to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Read the jupiter guide to get insights about how to tune this parameters. 
  
