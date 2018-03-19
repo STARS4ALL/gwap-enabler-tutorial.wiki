@@ -1,6 +1,6 @@
 In this tutorial we explain how to modify the existing [GWAP-enabler](https://github.com/STARS4ALL/gwap-enabler) to build a new GWAP that aims to classify OpenStreetMap restaurants on the basis of their type of cuisine. 
 
-After having explained how to set up the new game and how to generate the required datasets, we detailed the changes we want to apply to the game-enabler in order to implement the modifications required for this use case. Since in the GWAP-enalbler when we ask a user to classify a resource we show him/her only the image of the given item (cf. the implementation of the [Night Knights game](https://www.nightknights.eu/#/home)), in this tutorial we want to explain how to show further information, such as the **name of the restaurant** and an **interactive [Leaflet](http://leafletjs.com/) map** with the position of the restaurant marked on it. 
+After having explained how to set up the new game and how to generate the required datasets, we detailed the changes we want to apply to the game-enabler in order to implement the modifications required for this use case. Since in the GWAP-enabler when we ask a user to classify a resource we show him/her only the image of the given item (cf. the implementation of the [Night Knights game](https://www.nightknights.eu/#/home)), in this tutorial we want to explain how to show further information, such as the **name of the restaurant** and an **interactive [Leaflet](http://leafletjs.com/) map** with the position of the restaurant marked on it. 
 
 <!-- aggiungere come altra modifica il tempo di gioco di ogni round?? -->
 
@@ -23,21 +23,21 @@ In this tutorial we use a dataset extracted from OpenStreetMap containing all th
 
 1. Tables `resource`, `topic` and `resource_has_topic`: execute the R script to generate the INSERT queries, adopting one of the following solutions:
 * _If you have R running on your machine_ you can download and run [this script](https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/dataset-creation/script-query-generation.R)
-* _If you don't have R installed_ you can download [this .ipynb guide](https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/dataset-creation/OSM-restaurant-dataset-creation.ipynb) and run it on a cloud server such as .... 
+* _If you don't have R installed_ you can download [this jupiter guide](https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/dataset-creation/OSM-restaurant-dataset-creation.ipynb) and run it on a cloud R execution environment such as [Microsoft Azure Notebook](https://notebooks.azure.com/).
 
-The script can be easily customized to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Follow the .ipynb to get insigths about how to tune this parameters. 
+The script can be easily customized to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Read the .ipynb to get insights about how to tune this parameters. 
  
 2. Table `configuration`: run the following query after having modified the values accordingly to your specific use case: 
 > INSERT INTO 'configuration' ('upperThreshold','positiveK','nOfLevels','maxScore') VALUES (0.875, 0.25, 20, 3250);
 
-Here is a bief explanation of the meaning of the parameters:
+Here is a brief explanation of the meaning of the parameters:
 * _upperThreshold_: when the classification score of a resource overcomes this threshold, the resource is considered classified. The higher the threshold, the higher is the number of contributions and the time required to classify the resource. 
 * _positiveK_: how much the classification score of a resource should be incremented after each "correct" answer. The lower the increment, the higher is number of contributions required to reach the threshold. Higher numbers of contributions can guarantee more reliable classifications.  
 * _nOfLevels_: maximum number of resources that can be classified in a round
 * _maxScore_: maximum score that can be gained in a single round
 
 
-3. Table `badges`: you can either execute the basic SQL script you find on the gwap-enabler page or customize them modifying the name, thumbnail or .... [COME TRATTIAMO LA LOGICA DEI BADGES CHE STA NEL CODICE?]
+3. Table `badges`: you can either execute the basic SQL script you find on the GWAP-enabler page or customize them modifying the name, thumbnail or .... [COME TRATTIAMO LA LOGICA DEI BADGES CHE STA NEL CODICE?]
 
 
 ***
@@ -64,7 +64,7 @@ The items to be classified (in this case _the restaurants_) are mapped in the DB
 >  	     ...  ) <br />					`
 >      	     ORDER BY rand()";   
 
-Just below this query, you can find the code that assigns the data fetched from the database to the PHP variables. You need to add the assignement of the "label" information to the corresponding PHP variable, by adding the text highlighted in bold.
+Just below this query, you can find the code that assigns the data fetched from the database to the PHP variables. You need to add the assignment of the "label" information to the corresponding PHP variable, by adding the text highlighted in bold.
 
 > `while($row = $result->fetch_assoc())` { <br /> 
 > 	`...` <br /> 
@@ -77,7 +77,7 @@ Just below this query, you can find the code that assigns the data fetched from 
 
 > `<div>Restaurant name: {{ currentPage.label }}</div>`
 
-You are free to put the `<div>` in the position of the page you like most. In this example we decided to put the resturant name just above its image. 
+You are free to put the `<div>` in the position of the page you like most. In this example we decided to put the restaurant's name just above its image. 
 
 > **`<div>Restaurant name: {{ currentPage.label }}</div>`** <br />
 > `<div id="game-picture">` <br />
