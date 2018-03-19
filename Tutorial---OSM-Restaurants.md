@@ -53,7 +53,7 @@ The items to be classified (in this case _the restaurants_) are mapped in the DB
 > ...
 
 ## Changes to the code of the app
-1. Open the file `\gwap-enabler\App\api\functions.php`, which contains the main logic of the application, with the queries to access the database. In the `function levels($mysqli, $idUser, $idRound)`, modify the query that collects the restaurant to be play in each game, by adding the field `label` in the SELECT clause: 
+1. Open the file `\gwap-enabler\App\api\functions.php`, which contains the main logic of the application, with the queries to access the database. In the `function levels($mysqli, $idUser, $idRound)`, modify the query that collects the restaurants to be play in each game, by adding the field `label` in the SELECT clause: 
 
 > $query = "(SELECT idResource, url, 0 as gt, **label** <br />
 >  	     FROM resource <br /> 
