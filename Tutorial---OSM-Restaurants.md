@@ -23,7 +23,7 @@ In this tutorial we use a dataset extracted from OpenStreetMap containing all th
 
 1. Tables `resource`, `topic` and `resource_has_topic`: execute the R script to generate the INSERT queries, adopting one of the following solutions:
 * _If you have R running on your machine_ you can download and run [this script](https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/dataset-creation/script-query-generation.R)
-* _If you don't have R installed_ you can download [this .ipynb guide](gwap-enabler-tutorial/dataset-creation/OSM restaurant - dataset creation.ipynb) and run it on a cloud server such as .... 
+* _If you don't have R installed_ you can download [this .ipynb guide](https://github.com/STARS4ALL/gwap-enabler-tutorial/dataset-creation/OSM-restaurant-dataset-creation.ipynb) and run it on a cloud server such as .... 
 
 The script can be easily customized to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Follow the .ipynb to get insigths about how to tune this parameters. 
  
