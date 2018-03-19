@@ -25,7 +25,7 @@ The dataset used is extracted from OpenStreetMap and contains all the POIs with 
 * _If you have R running on your machine_ you can download and run [this script](https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/dataset-creation/script-query-generation.R)
 * _If you don't have R installed_ you can download [this jupiter guide](https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/dataset-creation/OSM-restaurant-dataset-creation.ipynb) and run it on a cloud R execution environment such as [Microsoft Azure Notebook](https://notebooks.azure.com/).
 
-The script can be easily customized to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Read the .ipynb to get insights about how to tune this parameters. 
+The script can be easily customized to generate new datasets for your specific needs. Starting from this script you can download different POIs or you can focus your attention on different geographical areas by setting different bounding boxes. Read the jupiter guide to get insights about how to tune this parameters. 
  
 2. Table `configuration`: run the following query after having modified the values accordingly to your specific use case: 
 > INSERT INTO 'configuration' ('upperThreshold','positiveK','nOfLevels','maxScore') VALUES (0.875, 0.25, 20, 3250);
