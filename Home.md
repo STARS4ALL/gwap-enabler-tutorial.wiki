@@ -4,5 +4,5 @@ After having collected all the restaurants with a valid name in the Milano area 
 In the following pages we explain:
 1. the technological prerequisites and the steps to download and set up a new game
 2. the process of data collection and processing to generate the final dataset
-3. some changes we want to make to the enabler in order to add further information and functionalities to the game. 
+3. some changes to the enabler in order to add further information and functionalities to the game. 
 
