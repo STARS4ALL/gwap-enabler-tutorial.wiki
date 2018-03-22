@@ -9,7 +9,7 @@ The application can be set up to be played both by anonymous users and by regist
 At the end of each round the score gained in the round and the position in the leaderboard are displayed to make the game more challenging.  
 
 <div><img src= "https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/app-screenshot/OSMrestaurant-all.PNG" width="90%" /></div>
-
+[TBC: rifare screenshot dopo aver sistemato un po' i css]
 
 In the following pages we will explain:
 1. the steps to download and set up a new game
