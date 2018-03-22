@@ -1,5 +1,16 @@
 In this tutorial we explain how to modify the existing [GWAP-enabler](https://github.com/STARS4ALL/gwap-enabler) to build a new GWAP that aims to classify OpenStreetMap restaurants on the basis of their type of cuisine. 
-After having collected all the restaurants with a valid name in the Milano area , we take all the restaurants with the type of cuisine specified as Ground Truth. All the remaining restaurants are the target of our classification process. 
+ 
+The idea behind this tutorial is to show, on the one hand, a guided example of a gwap-enabler implementation and, on the other hand, to demonstrate how this enabler could be used and adapted to build application for Linked Data Refinement.  
+
+ web applications
+to crowdsource partial ground truth, by motivating user participation
+through fun incentive.
+how this gwap-enabler could be used to engage people and collect from themdata that can be further be used to enrich and complete and refine open data collection such as the OpenStreetMap dataset
+
+
+
+After having collected all the restaurants with a valid name in the Milano area, we take all the restaurants with the type of cuisine specified as Ground Truth. All the remaining restaurants are the target of our classification process. 
+
 
 In the following pages we explain:
 1. the technological prerequisites and the steps to download and set up a new game
