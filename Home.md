@@ -8,7 +8,7 @@ The main flow of the application we are going to build through this tutorial is 
 The application can be set up to be played both by anonymous users and by registered ones (using social media accounts). Users are asked to select the type of cuisine of a restaurant among a set of predefined categories. The information shown to the user are the name of the restaurants and their position marked on a map that can be browsed and zoomed.
 At the end of each round the score gained in the round and the position in the leaderboard are displayed to make the game more challenging.  
 
-<div><img src= "https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/app-screenshot/OSMrestaurant-all.PNG" width="90%" /></div> 
+<div><img src= "https://github.com/STARS4ALL/gwap-enabler-tutorial/blob/master/final-code/OSMrestaurant-all.PNG" width="90%" /></div> 
 
 In the following pages we will explain:
 1. the steps to download and set up a new game
